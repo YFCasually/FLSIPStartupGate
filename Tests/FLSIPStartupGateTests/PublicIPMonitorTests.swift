@@ -99,9 +99,9 @@ actor PendingLookups {
 }
 
 @MainActor
-func waitUntil(_ condition: () async -> Bool) async throws {
+func waitUntil(timeout: Duration = .seconds(2), _ condition: () async -> Bool) async throws {
     let clock = ContinuousClock()
-    let deadline = clock.now + .seconds(2)
+    let deadline = clock.now + timeout
     while !(await condition()) {
         try #require(clock.now < deadline, "Timed out waiting for monitor state")
         try await Task.sleep(for: .milliseconds(5))

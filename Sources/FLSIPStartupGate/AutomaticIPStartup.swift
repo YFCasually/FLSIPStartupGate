@@ -29,6 +29,7 @@ private final class AutomaticIPStartup: NSObject {
     private var ready: AnyCancellable?
     // nil identifies a legacy window outside the scene lifecycle.
     private var covers: [ObjectIdentifier?: StartupWaitingWindow] = [:]
+    private var floatingWindows: [ObjectIdentifier?: IPFloatingWindow] = [:]
     private var isOpen = false
 
     private override init() {
@@ -49,7 +50,7 @@ private final class AutomaticIPStartup: NSObject {
         center.addObserver(self, selector: #selector(windowDidAppear(_:)),
                            name: UIWindow.didBecomeKeyNotification, object: nil)
 
-        ready = gate.$initialAddress.compactMap { $0 }.first().sink { [weak self] _ in
+        ready = gate.$startupState.first { $0 == .open }.sink { [weak self] _ in
             self?.open()
         }
     }
@@ -77,12 +78,14 @@ private final class AutomaticIPStartup: NSObject {
 
     @objc private func sceneDidDisconnect(_ notification: Notification) {
         guard let scene = notification.object as? UIWindowScene else { return }
-        covers.removeValue(forKey: ObjectIdentifier(scene))?.dismiss(restoreKey: false)
+        let key = ObjectIdentifier(scene)
+        covers.removeValue(forKey: key)?.dismiss(restoreKey: false)
+        floatingWindows.removeValue(forKey: key)?.isHidden = true
     }
 
     @objc private func windowDidAppear(_ notification: Notification) {
-        guard !isOpen, let window = notification.object as? UIWindow,
-              !(window is StartupWaitingWindow) else { return }
+        guard let window = notification.object as? UIWindow,
+              !(window is StartupWaitingWindow), !(window is IPFloatingWindow) else { return }
         // Let UIKit finish changing visibility and key-window state in this callback.
         Task { @MainActor [weak self, weak window] in
             if let window { self?.cover(window) }
@@ -90,7 +93,6 @@ private final class AutomaticIPStartup: NSObject {
     }
 
     @objc private func coverVisibleWindows() {
-        guard !isOpen else { return }
         let application = UIApplication.shared
         for case let scene as UIWindowScene in application.connectedScenes {
             for window in scene.windows {
@@ -103,7 +105,7 @@ private final class AutomaticIPStartup: NSObject {
     }
 
     func cover(_ window: UIWindow, enteringForeground: Bool = false) {
-        guard !isOpen, !(window is StartupWaitingWindow), !window.isHidden else { return }
+        guard !(window is StartupWaitingWindow), !(window is IPFloatingWindow), !window.isHidden else { return }
         let scene = window.windowScene
         if let scene {
             guard scene.session.role == .windowApplication,
@@ -114,20 +116,36 @@ private final class AutomaticIPStartup: NSObject {
         }
 
         let key = scene.map(ObjectIdentifier.init)
-        let cover: StartupWaitingWindow
-        if let existing = covers[key] {
-            cover = existing
-        } else {
-            cover = scene.map(StartupWaitingWindow.init(windowScene:)) ?? StartupWaitingWindow(frame: window.screen.bounds)
-            cover.rootViewController = StartupWaitingViewController(gate: gate)
-            covers[key] = cover
+        if !isOpen {
+            let cover: StartupWaitingWindow
+            if let existing = covers[key] {
+                cover = existing
+            } else {
+                cover = scene.map(StartupWaitingWindow.init(windowScene:)) ?? StartupWaitingWindow(frame: window.screen.bounds)
+                cover.rootViewController = StartupWaitingViewController(gate: gate)
+                covers[key] = cover
+            }
+            cover.show(over: window)
         }
 
-        cover.show(over: window)
+        let highest = max(window.windowLevel.rawValue, covers[key]?.windowLevel.rawValue ?? UIWindow.Level.alert.rawValue)
+        if let floating = floatingWindows[key] {
+            if floating.windowLevel.rawValue <= highest {
+                floating.windowLevel = UIWindow.Level(rawValue: highest + 1)
+            }
+            return
+        }
+
+        let floating = scene.map(IPFloatingWindow.init(windowScene:)) ?? IPFloatingWindow(frame: window.screen.bounds)
+        floating.backgroundColor = .clear
+        floating.rootViewController = IPFloatingViewController(gate: gate)
+        floating.windowLevel = UIWindow.Level(rawValue: highest + 1)
+        floatingWindows[key] = floating
+        floating.isHidden = false
     }
 
     private func open() {
-        // @Published delivers before storing the new address. Open before UIKit callbacks.
+        // Mark the windows as open before dismissing the covers triggers UIKit callbacks.
         isOpen = true
         for cover in covers.values {
             cover.dismiss(restoreKey: true)

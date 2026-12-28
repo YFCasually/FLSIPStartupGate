@@ -1,0 +1,2179 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "FLSIPStartupGate",
+    "printedName": "FLSIPStartupGate",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Combine",
+        "printedName": "Combine",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Function",
+        "name": "flsIPStartupGateDidFinishLaunching",
+        "printedName": "flsIPStartupGateDidFinishLaunching()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "c:(cm)flsIPStartupGateDidFinishLaunching",
+        "mangledName": "$s16FLSIPStartupGate012flsIPStartupB18DidFinishLaunchingyyF",
+        "moduleName": "FLSIPStartupGate",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "CDecl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "StartupHooks"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "flsIPStartupGateWindowNeedsCover",
+        "printedName": "flsIPStartupGateWindowNeedsCover(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UnsafeRawPointer",
+            "printedName": "Swift.UnsafeRawPointer",
+            "usr": "s:SV"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "c:(cm)flsIPStartupGateWindowNeedsCover:",
+        "mangledName": "$s16FLSIPStartupGate012flsIPStartupB16WindowNeedsCoveryySVF",
+        "moduleName": "FLSIPStartupGate",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "CDecl"
+        ],
+        "spi_group_names": [
+          "StartupHooks"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Import",
+        "name": "Combine",
+        "printedName": "Combine",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "Combine",
+        "printedName": "Combine",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "IPStartupGate",
+        "printedName": "IPStartupGate",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "shared",
+            "printedName": "shared",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IPStartupGate",
+                "printedName": "FLSIPStartupGate.IPStartupGate",
+                "usr": "s:16FLSIPStartupGate09IPStartupB0C"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C6sharedACvpZ",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C6sharedACvpZ",
+            "moduleName": "FLSIPStartupGate",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IPStartupGate",
+                    "printedName": "FLSIPStartupGate.IPStartupGate",
+                    "usr": "s:16FLSIPStartupGate09IPStartupB0C"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate09IPStartupB0C6sharedACvgZ",
+                "mangledName": "$s16FLSIPStartupGate09IPStartupB0C6sharedACvgZ",
+                "moduleName": "FLSIPStartupGate",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "monitor",
+            "printedName": "monitor",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPMonitor",
+                "printedName": "FLSIPStartupGate.PublicIPMonitor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C7monitorAA15PublicIPMonitorCvp",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C7monitorAA15PublicIPMonitorCvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPMonitor",
+                    "printedName": "FLSIPStartupGate.PublicIPMonitor",
+                    "usr": "s:16FLSIPStartupGate15PublicIPMonitorC"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate09IPStartupB0C7monitorAA15PublicIPMonitorCvg",
+                "mangledName": "$s16FLSIPStartupGate09IPStartupB0C7monitorAA15PublicIPMonitorCvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "initialAddress",
+            "printedName": "initialAddress",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FLSIPStartupGate.PublicIPAddress?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPAddress",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress",
+                    "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C14initialAddressAA15PublicIPAddressOSgvp",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C14initialAddressAA15PublicIPAddressOSgvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "ProjectedValueProperty",
+              "SetterAccess",
+              "AccessControl",
+              "Custom",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate09IPStartupB0C14initialAddressAA15PublicIPAddressOSgvg",
+                "mangledName": "$s16FLSIPStartupGate09IPStartupB0C14initialAddressAA15PublicIPAddressOSgvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "$initialAddress",
+            "printedName": "$initialAddress",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Publisher",
+                "printedName": "Combine.Published<Swift.Optional<FLSIPStartupGate.PublicIPAddress>>.Publisher",
+                "usr": "s:7Combine9PublishedV9PublisherV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C15$initialAddress7Combine9PublishedV9PublisherVyAA15PublicIPAddressOSg_Gvp",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C15$initialAddress7Combine9PublishedV9PublisherVyAA15PublicIPAddressOSg_Gvp",
+            "moduleName": "FLSIPStartupGate",
+            "implicit": true,
+            "declAttributes": [
+              "Final",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Publisher",
+                    "printedName": "Combine.Published<Swift.Optional<FLSIPStartupGate.PublicIPAddress>>.Publisher",
+                    "usr": "s:7Combine9PublishedV9PublisherV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate09IPStartupB0C15$initialAddress7Combine9PublishedV9PublisherVyAA15PublicIPAddressOSg_Gvg",
+                "mangledName": "$s16FLSIPStartupGate09IPStartupB0C15$initialAddress7Combine9PublishedV9PublisherVyAA15PublicIPAddressOSg_Gvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(pollInterval:report:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IPStartupGate",
+                "printedName": "FLSIPStartupGate.IPStartupGate",
+                "usr": "s:16FLSIPStartupGate09IPStartupB0C"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "hasDefaultArg": true,
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((FLSIPStartupGate.PublicIPAddress) async throws -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPAddress) async throws -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C12pollInterval6reportACSd_yAA15PublicIPAddressOYaYbKcSgtcfc",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C12pollInterval6reportACSd_yAA15PublicIPAddressOYaYbKcSgtcfc",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Convenience",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "start",
+            "printedName": "start()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C5startyyF",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C5startyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "stop",
+            "printedName": "stop()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C4stopyyF",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C4stopyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "retry",
+            "printedName": "retry()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C5retryyyF",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C5retryyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "refreshAndReport",
+            "printedName": "refreshAndReport()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C16refreshAndReportyyF",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C16refreshAndReportyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "registerReporter",
+            "printedName": "registerReporter(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(FLSIPStartupGate.PublicIPAddress) async throws -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPAddress",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress",
+                    "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate09IPStartupB0C16registerReporteryyyAA15PublicIPAddressOYaYbKcF",
+            "mangledName": "$s16FLSIPStartupGate09IPStartupB0C16registerReporteryyyAA15PublicIPAddressOYaYbKcF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:16FLSIPStartupGate09IPStartupB0C",
+        "mangledName": "$s16FLSIPStartupGate09IPStartupB0C",
+        "moduleName": "FLSIPStartupGate",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "Custom",
+          "RawDocComment"
+        ],
+        "hasMissingDesignatedInitializers": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "ObservableObject",
+            "printedName": "ObservableObject",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ObjectWillChangePublisher",
+                "printedName": "ObjectWillChangePublisher",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ObservableObjectPublisher",
+                    "printedName": "Combine.ObservableObjectPublisher",
+                    "usr": "s:7Combine25ObservableObjectPublisherC"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7Combine16ObservableObjectP",
+            "mangledName": "$s7Combine16ObservableObjectP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "Network",
+        "printedName": "Network",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PublicIPAddress",
+        "printedName": "PublicIPAddress",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "ipv4",
+            "printedName": "ipv4",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(FLSIPStartupGate.PublicIPAddress.Type) -> (Network.IPv4Address) -> FLSIPStartupGate.PublicIPAddress",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Network.IPv4Address) -> FLSIPStartupGate.PublicIPAddress",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IPv4Address",
+                        "printedName": "Network.IPv4Address",
+                        "usr": "s:7Network11IPv4AddressV"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16FLSIPStartupGate15PublicIPAddressO4ipv4yAC7Network11IPv4AddressVcACmF",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPAddressO4ipv4yAC7Network11IPv4AddressVcACmF",
+            "moduleName": "FLSIPStartupGate"
+          },
+          {
+            "kind": "Var",
+            "name": "ipv6",
+            "printedName": "ipv6",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(FLSIPStartupGate.PublicIPAddress.Type) -> (Network.IPv6Address) -> FLSIPStartupGate.PublicIPAddress",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Network.IPv6Address) -> FLSIPStartupGate.PublicIPAddress",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IPv6Address",
+                        "printedName": "Network.IPv6Address",
+                        "usr": "s:7Network11IPv6AddressV"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16FLSIPStartupGate15PublicIPAddressO4ipv6yAC7Network11IPv6AddressVcACmF",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPAddressO4ipv6yAC7Network11IPv6AddressVcACmF",
+            "moduleName": "FLSIPStartupGate"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FLSIPStartupGate.PublicIPAddress?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPAddress",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress",
+                    "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16FLSIPStartupGate15PublicIPAddressOyACSgSScfc",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPAddressOyACSgSScfc",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "description",
+            "printedName": "description",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPAddressO11descriptionSSvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPAddressO11descriptionSSvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPAddressO11descriptionSSvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPAddressO11descriptionSSvg",
+                "moduleName": "FLSIPStartupGate",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPAddress",
+                "printedName": "FLSIPStartupGate.PublicIPAddress",
+                "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPAddress",
+                "printedName": "FLSIPStartupGate.PublicIPAddress",
+                "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate15PublicIPAddressO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPAddressO2eeoiySbAC_ACtFZ",
+            "moduleName": "FLSIPStartupGate",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:16FLSIPStartupGate15PublicIPAddressO",
+        "mangledName": "$s16FLSIPStartupGate15PublicIPAddressO",
+        "moduleName": "FLSIPStartupGate",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Combine",
+        "printedName": "Combine",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "Network",
+        "printedName": "Network",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "IPChange",
+        "printedName": "IPChange",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "previous",
+            "printedName": "previous",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPAddress",
+                "printedName": "FLSIPStartupGate.PublicIPAddress",
+                "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate8IPChangeV8previousAA15PublicIPAddressOvp",
+            "mangledName": "$s16FLSIPStartupGate8IPChangeV8previousAA15PublicIPAddressOvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPAddress",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress",
+                    "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate8IPChangeV8previousAA15PublicIPAddressOvg",
+                "mangledName": "$s16FLSIPStartupGate8IPChangeV8previousAA15PublicIPAddressOvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "current",
+            "printedName": "current",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPAddress",
+                "printedName": "FLSIPStartupGate.PublicIPAddress",
+                "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate8IPChangeV7currentAA15PublicIPAddressOvp",
+            "mangledName": "$s16FLSIPStartupGate8IPChangeV7currentAA15PublicIPAddressOvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPAddress",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress",
+                    "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate8IPChangeV7currentAA15PublicIPAddressOvg",
+                "mangledName": "$s16FLSIPStartupGate8IPChangeV7currentAA15PublicIPAddressOvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "observedAt",
+            "printedName": "observedAt",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Date",
+                "printedName": "Foundation.Date",
+                "usr": "s:10Foundation4DateV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate8IPChangeV10observedAt10Foundation4DateVvp",
+            "mangledName": "$s16FLSIPStartupGate8IPChangeV10observedAt10Foundation4DateVvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Date",
+                    "printedName": "Foundation.Date",
+                    "usr": "s:10Foundation4DateV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate8IPChangeV10observedAt10Foundation4DateVvg",
+                "mangledName": "$s16FLSIPStartupGate8IPChangeV10observedAt10Foundation4DateVvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IPChange",
+                "printedName": "FLSIPStartupGate.IPChange",
+                "usr": "s:16FLSIPStartupGate8IPChangeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IPChange",
+                "printedName": "FLSIPStartupGate.IPChange",
+                "usr": "s:16FLSIPStartupGate8IPChangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate8IPChangeV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s16FLSIPStartupGate8IPChangeV2eeoiySbAC_ACtFZ",
+            "moduleName": "FLSIPStartupGate",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16FLSIPStartupGate8IPChangeV",
+        "mangledName": "$s16FLSIPStartupGate8IPChangeV",
+        "moduleName": "FLSIPStartupGate",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PublicIPMonitor",
+        "printedName": "PublicIPMonitor",
+        "children": [
+          {
+            "kind": "TypeDecl",
+            "name": "Status",
+            "printedName": "Status",
+            "children": [
+              {
+                "kind": "Var",
+                "name": "stopped",
+                "printedName": "stopped",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPMonitor.Status.Type) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Status",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                        "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO7stoppedyA2EmF",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO7stoppedyA2EmF",
+                "moduleName": "FLSIPStartupGate"
+              },
+              {
+                "kind": "Var",
+                "name": "waitingForNetwork",
+                "printedName": "waitingForNetwork",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPMonitor.Status.Type) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Status",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                        "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO17waitingForNetworkyA2EmF",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO17waitingForNetworkyA2EmF",
+                "moduleName": "FLSIPStartupGate"
+              },
+              {
+                "kind": "Var",
+                "name": "offline",
+                "printedName": "offline",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPMonitor.Status.Type) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Status",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                        "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO7offlineyA2EmF",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO7offlineyA2EmF",
+                "moduleName": "FLSIPStartupGate"
+              },
+              {
+                "kind": "Var",
+                "name": "checking",
+                "printedName": "checking",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPMonitor.Status.Type) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Status",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                        "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO8checkingyA2EmF",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO8checkingyA2EmF",
+                "moduleName": "FLSIPStartupGate"
+              },
+              {
+                "kind": "Var",
+                "name": "current",
+                "printedName": "current",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPMonitor.Status.Type) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Status",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                        "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO7currentyA2EmF",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO7currentyA2EmF",
+                "moduleName": "FLSIPStartupGate"
+              },
+              {
+                "kind": "Var",
+                "name": "failed",
+                "printedName": "failed",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(FLSIPStartupGate.PublicIPMonitor.Status.Type) -> (Swift.String) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Swift.String) -> FLSIPStartupGate.PublicIPMonitor.Status",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Metatype",
+                        "printedName": "FLSIPStartupGate.PublicIPMonitor.Status.Type",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Status",
+                            "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "EnumElement",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO6failedyAESScAEmF",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO6failedyAESScAEmF",
+                "moduleName": "FLSIPStartupGate"
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Status",
+                    "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                    "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Status",
+                    "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                    "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO2eeoiySbAE_AEtFZ",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO2eeoiySbAE_AEtFZ",
+                "moduleName": "FLSIPStartupGate",
+                "static": true,
+                "implicit": true,
+                "funcSelfKind": "NonMutating"
+              }
+            ],
+            "declKind": "Enum",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6StatusO",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Equatable",
+                "printedName": "Equatable",
+                "usr": "s:SQ",
+                "mangledName": "$sSQ"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Sendable",
+                "printedName": "Sendable",
+                "usr": "s:s8SendableP",
+                "mangledName": "$ss8SendableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "SendableMetatype",
+                "printedName": "SendableMetatype",
+                "usr": "s:s16SendableMetatypeP",
+                "mangledName": "$ss16SendableMetatypeP"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "status",
+            "printedName": "status",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Status",
+                "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6statusAC6StatusOvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6statusAC6StatusOvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "ProjectedValueProperty",
+              "SetterAccess",
+              "AccessControl",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Status",
+                    "printedName": "FLSIPStartupGate.PublicIPMonitor.Status",
+                    "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6StatusO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC6statusAC6StatusOvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC6statusAC6StatusOvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "$status",
+            "printedName": "$status",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Publisher",
+                "printedName": "Combine.Published<FLSIPStartupGate.PublicIPMonitor.Status>.Publisher",
+                "usr": "s:7Combine9PublishedV9PublisherV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC7$status7Combine9PublishedV9PublisherVyAC6StatusO_Gvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC7$status7Combine9PublishedV9PublisherVyAC6StatusO_Gvp",
+            "moduleName": "FLSIPStartupGate",
+            "implicit": true,
+            "declAttributes": [
+              "Final",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Publisher",
+                    "printedName": "Combine.Published<FLSIPStartupGate.PublicIPMonitor.Status>.Publisher",
+                    "usr": "s:7Combine9PublishedV9PublisherV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC7$status7Combine9PublishedV9PublisherVyAC6StatusO_Gvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC7$status7Combine9PublishedV9PublisherVyAC6StatusO_Gvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "address",
+            "printedName": "address",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FLSIPStartupGate.PublicIPAddress?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PublicIPAddress",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress",
+                    "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC7addressAA0C9IPAddressOSgvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC7addressAA0C9IPAddressOSgvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "ProjectedValueProperty",
+              "SetterAccess",
+              "AccessControl",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "FLSIPStartupGate.PublicIPAddress?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PublicIPAddress",
+                        "printedName": "FLSIPStartupGate.PublicIPAddress",
+                        "usr": "s:16FLSIPStartupGate15PublicIPAddressO"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC7addressAA0C9IPAddressOSgvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC7addressAA0C9IPAddressOSgvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "$address",
+            "printedName": "$address",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Publisher",
+                "printedName": "Combine.Published<Swift.Optional<FLSIPStartupGate.PublicIPAddress>>.Publisher",
+                "usr": "s:7Combine9PublishedV9PublisherV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC8$address7Combine9PublishedV9PublisherVyAA0C9IPAddressOSg_Gvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC8$address7Combine9PublishedV9PublisherVyAA0C9IPAddressOSg_Gvp",
+            "moduleName": "FLSIPStartupGate",
+            "implicit": true,
+            "declAttributes": [
+              "Final",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Publisher",
+                    "printedName": "Combine.Published<Swift.Optional<FLSIPStartupGate.PublicIPAddress>>.Publisher",
+                    "usr": "s:7Combine9PublishedV9PublisherV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC8$address7Combine9PublishedV9PublisherVyAA0C9IPAddressOSg_Gvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC8$address7Combine9PublishedV9PublisherVyAA0C9IPAddressOSg_Gvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastCheckedAt",
+            "printedName": "lastCheckedAt",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Date?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Date",
+                    "printedName": "Foundation.Date",
+                    "usr": "s:10Foundation4DateV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC13lastCheckedAt10Foundation4DateVSgvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC13lastCheckedAt10Foundation4DateVSgvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "ProjectedValueProperty",
+              "SetterAccess",
+              "AccessControl",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.Date?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Date",
+                        "printedName": "Foundation.Date",
+                        "usr": "s:10Foundation4DateV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC13lastCheckedAt10Foundation4DateVSgvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC13lastCheckedAt10Foundation4DateVSgvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "$lastCheckedAt",
+            "printedName": "$lastCheckedAt",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Publisher",
+                "printedName": "Combine.Published<Swift.Optional<Foundation.Date>>.Publisher",
+                "usr": "s:7Combine9PublishedV9PublisherV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC14$lastCheckedAt7Combine9PublishedV9PublisherVy10Foundation4DateVSg_Gvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC14$lastCheckedAt7Combine9PublishedV9PublisherVy10Foundation4DateVSg_Gvp",
+            "moduleName": "FLSIPStartupGate",
+            "implicit": true,
+            "declAttributes": [
+              "Final",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Publisher",
+                    "printedName": "Combine.Published<Swift.Optional<Foundation.Date>>.Publisher",
+                    "usr": "s:7Combine9PublishedV9PublisherV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC14$lastCheckedAt7Combine9PublishedV9PublisherVy10Foundation4DateVSg_Gvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC14$lastCheckedAt7Combine9PublishedV9PublisherVy10Foundation4DateVSg_Gvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastChange",
+            "printedName": "lastChange",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FLSIPStartupGate.IPChange?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IPChange",
+                    "printedName": "FLSIPStartupGate.IPChange",
+                    "usr": "s:16FLSIPStartupGate8IPChangeV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC10lastChangeAA8IPChangeVSgvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC10lastChangeAA8IPChangeVSgvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "ProjectedValueProperty",
+              "SetterAccess",
+              "AccessControl",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "FLSIPStartupGate.IPChange?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "IPChange",
+                        "printedName": "FLSIPStartupGate.IPChange",
+                        "usr": "s:16FLSIPStartupGate8IPChangeV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC10lastChangeAA8IPChangeVSgvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC10lastChangeAA8IPChangeVSgvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "$lastChange",
+            "printedName": "$lastChange",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Publisher",
+                "printedName": "Combine.Published<Swift.Optional<FLSIPStartupGate.IPChange>>.Publisher",
+                "usr": "s:7Combine9PublishedV9PublisherV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC11$lastChange7Combine9PublishedV9PublisherVyAA8IPChangeVSg_Gvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC11$lastChange7Combine9PublishedV9PublisherVyAA8IPChangeVSg_Gvp",
+            "moduleName": "FLSIPStartupGate",
+            "implicit": true,
+            "declAttributes": [
+              "Final",
+              "Custom"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Publisher",
+                    "printedName": "Combine.Published<Swift.Optional<FLSIPStartupGate.IPChange>>.Publisher",
+                    "usr": "s:7Combine9PublishedV9PublisherV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC11$lastChange7Combine9PublishedV9PublisherVyAA8IPChangeVSg_Gvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC11$lastChange7Combine9PublishedV9PublisherVyAA8IPChangeVSg_Gvg",
+                "moduleName": "FLSIPStartupGate",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "canRefresh",
+            "printedName": "canRefresh",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC10canRefreshSbvp",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC10canRefreshSbvp",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Final",
+              "Custom",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC10canRefreshSbvg",
+                "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC10canRefreshSbvg",
+                "moduleName": "FLSIPStartupGate",
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(pollInterval:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPMonitor",
+                "printedName": "FLSIPStartupGate.PublicIPMonitor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "hasDefaultArg": true,
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC12pollIntervalACSd_tcfc",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC12pollIntervalACSd_tcfc",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Convenience",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(pollInterval:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PublicIPMonitor",
+                "printedName": "FLSIPStartupGate.PublicIPMonitor",
+                "usr": "s:16FLSIPStartupGate15PublicIPMonitorC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Duration",
+                "printedName": "Swift.Duration",
+                "usr": "s:s8DurationV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC12pollIntervalACs8DurationV_tcfc",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC12pollIntervalACs8DurationV_tcfc",
+            "moduleName": "FLSIPStartupGate",
+            "intro_Macosx": "13",
+            "intro_iOS": "16",
+            "declAttributes": [
+              "Custom",
+              "Convenience",
+              "AccessControl",
+              "Available",
+              "Available"
+            ],
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "start",
+            "printedName": "start()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC5startyyF",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC5startyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "stop",
+            "printedName": "stop()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC4stopyyF",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC4stopyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "refresh",
+            "printedName": "refresh()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16FLSIPStartupGate15PublicIPMonitorC7refreshyyF",
+            "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC7refreshyyF",
+            "moduleName": "FLSIPStartupGate",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:16FLSIPStartupGate15PublicIPMonitorC",
+        "mangledName": "$s16FLSIPStartupGate15PublicIPMonitorC",
+        "moduleName": "FLSIPStartupGate",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "Custom",
+          "RawDocComment"
+        ],
+        "hasMissingDesignatedInitializers": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "ObservableObject",
+            "printedName": "ObservableObject",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ObjectWillChangePublisher",
+                "printedName": "ObjectWillChangePublisher",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ObservableObjectPublisher",
+                    "printedName": "Combine.ObservableObjectPublisher",
+                    "usr": "s:7Combine25ObservableObjectPublisherC"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7Combine16ObservableObjectP",
+            "mangledName": "$s7Combine16ObservableObjectP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Combine",
+        "printedName": "Combine",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "FLSIPStartupGate"
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/AutomaticIPStartup.swift",
+      "kind": "Dictionary",
+      "offset": 1016,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/AutomaticIPStartup.swift",
+      "kind": "Dictionary",
+      "offset": 1093,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/AutomaticIPStartup.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1122,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/AutomaticIPStartup.swift",
+      "kind": "BooleanLiteral",
+      "offset": 4299,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/AutomaticIPStartup.swift",
+      "kind": "Dictionary",
+      "offset": 6710,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/AutomaticIPStartup.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6790,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/IPStartupGate.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1195,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/IPStartupGate.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1428,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/IPStartupGate.swift",
+      "kind": "BooleanLiteral",
+      "offset": 4277,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/IPifyClient.swift",
+      "kind": "StringLiteral",
+      "offset": 84,
+      "length": 35,
+      "value": "\"https:\/\/api.ipify.org?format=json\""
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/IPifyClient.swift",
+      "kind": "StringLiteral",
+      "offset": 176,
+      "length": 32,
+      "value": "\"https:\/\/checkip.amazonaws.com\/\""
+    },
+    {
+      "filePath": "\/tmp\/fls-ip-delay.qtYqWF\/SDK\/PublicIPMonitor.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1542,
+      "length": 2,
+      "value": "30"
+    }
+  ]
+}

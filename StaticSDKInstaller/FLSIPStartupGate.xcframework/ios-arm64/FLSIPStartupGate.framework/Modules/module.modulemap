@@ -1,0 +1,10 @@
+framework module FLSIPStartupGate {
+  umbrella header "FLSIPStartupGate.h"
+  export *
+
+  module * { export * }
+}
+
+module FLSIPStartupGate.Swift {
+  header "FLSIPStartupGate-Swift.h"
+}

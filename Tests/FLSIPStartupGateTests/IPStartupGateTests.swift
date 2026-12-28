@@ -17,8 +17,9 @@ struct IPStartupGateTests {
         )
         let gate = IPStartupGate(monitor: monitor)
         defer { gate.stop() }
-        var openedWith: [PublicIPAddress] = []
-        let observation = gate.$initialAddress.compactMap { $0 }.sink { openedWith.append($0) }
+        let clock = ContinuousClock()
+        var openings: [ContinuousClock.Instant] = []
+        let observation = gate.$startupState.filter { $0 == .open }.sink { _ in openings.append(clock.now) }
         defer { observation.cancel() }
 
         gate.start()
@@ -27,7 +28,7 @@ struct IPStartupGateTests {
         try await waitUntil { monitor.status == .offline }
         gate.retry()
         #expect(await lookup.count == 0)
-        #expect(openedWith.isEmpty)
+        #expect(openings.isEmpty)
 
         paths.continuation.yield(.satisfied)
         try await waitUntil { await lookup.count == 1 }
@@ -41,16 +42,21 @@ struct IPStartupGateTests {
             if case .failed = monitor.status { return true }
             return false
         }
-        #expect(openedWith.isEmpty)
+        #expect(openings.isEmpty)
 
         gate.retry()
         gate.retry()
         try await waitUntil { await lookup.count >= 2 }
         #expect(await lookup.count == 2)
         let first = try #require(PublicIPAddress("1.1.1.1"))
+        let lookupCompletedAt = clock.now
         await lookup.complete(1, with: first)
-        try await waitUntil { gate.initialAddress == first }
-        #expect(openedWith == [first])
+        try await waitUntil { gate.startupState == .delaying }
+        #expect(gate.initialAddress == first)
+        #expect(openings.isEmpty)
+        try await waitUntil(timeout: .seconds(5)) { gate.startupState == .open }
+        let openedAt = try #require(openings.first)
+        #expect(lookupCompletedAt.duration(to: openedAt) >= .seconds(3))
 
         gate.stop()
         #expect(monitor.status == .stopped)
@@ -62,7 +68,7 @@ struct IPStartupGateTests {
         await lookup.complete(2, with: updated)
         try await waitUntil { monitor.address == updated }
         #expect(monitor.lastChange?.current == updated)
-        #expect(openedWith == [first])
+        #expect(openings == [openedAt])
     }
 
     @Test func reportFailureKeepsGateOpenAndRetriesTheAddressAfterAnotherLookup() async throws {
@@ -85,12 +91,15 @@ struct IPStartupGateTests {
         try await waitUntil { await reports.addresses == [first] }
         #expect(gate.initialAddress == first)
         await reports.finish(0)
+        try await waitUntil(timeout: .seconds(5)) { gate.startupState == .open }
 
         monitor.refresh()
         try await waitUntil { await lookup.count == 2 }
         await lookup.complete(1, with: updated)
         try await waitUntil { await reports.addresses == [first, updated] }
         await reports.finish(1, error: URLError(.cannotConnectToHost))
+        try await waitUntil { gate.reportStatus == .failed }
+        #expect(gate.startupState == .open)
         #expect(gate.initialAddress == first)
 
         monitor.refresh()
@@ -106,7 +115,7 @@ struct IPStartupGateTests {
         #expect(await reports.addresses == [first, updated, updated])
     }
 
-    @Test func registeringAfterStartupReportsTheLatestAddress() async throws {
+    @Test func registeringDuringDelayWaitsForASuccessfulReportAndRestartsTheDelay() async throws {
         let paths = AsyncStream.makeStream(of: NWPath.Status.self)
         let lookup = PendingLookups()
         let reports = PendingReports()
@@ -123,7 +132,7 @@ struct IPStartupGateTests {
         paths.continuation.yield(.satisfied)
         try await waitUntil { await lookup.count == 1 }
         await lookup.complete(0, with: first)
-        try await waitUntil { gate.initialAddress == first }
+        try await waitUntil { gate.startupState == .delaying }
         monitor.refresh()
         try await waitUntil { await lookup.count == 2 }
         await lookup.complete(1, with: latest)
@@ -131,7 +140,58 @@ struct IPStartupGateTests {
 
         gate.registerReporter { try await reports.send($0) }
         try await waitUntil { await reports.addresses == [latest] }
+        #expect(gate.startupState == .waiting)
+        await reports.finish(0, error: URLError(.cannotConnectToHost))
+        try await waitUntil { gate.reportStatus == .failed }
+        #expect(gate.startupState == .waiting)
+
+        gate.retry()
+        try await waitUntil { await lookup.count == 3 }
+        await lookup.complete(2, with: latest)
+        try await waitUntil { await reports.addresses == [latest, latest] }
+        let clock = ContinuousClock()
+        let reportedAt = clock.now
+        await reports.finish(1)
+        try await waitUntil { gate.startupState == .delaying }
+        try await waitUntil(timeout: .seconds(5)) { gate.startupState == .open }
+        #expect(reportedAt.duration(to: clock.now) >= .seconds(3))
+    }
+
+    @Test func manualRefreshReportsTheSameAddressAgainAfterAFreshLookup() async throws {
+        let paths = AsyncStream.makeStream(of: NWPath.Status.self)
+        let lookup = PendingLookups()
+        let reports = PendingReports()
+        let monitor = PublicIPMonitor(
+            pollInterval: 60, pathDebounce: 0,
+            pathUpdates: { paths.stream }, lookup: { try await lookup.fetch() }
+        )
+        let gate = IPStartupGate(monitor: monitor, report: { try await reports.send($0) })
+        defer { gate.stop() }
+        let address = try #require(PublicIPAddress("1.1.1.1"))
+
+        gate.start()
+        paths.continuation.yield(.satisfied)
+        try await waitUntil { await lookup.count == 1 }
+        await lookup.complete(0, with: address)
+        try await waitUntil { await reports.addresses == [address] }
         await reports.finish(0)
+        try await waitUntil { gate.reportStatus == .sent }
+
+        gate.refreshAndReport()
+        gate.refreshAndReport()
+        try await waitUntil { await lookup.count == 2 }
+        #expect(await reports.addresses == [address])
+        await lookup.complete(1, with: address)
+        try await waitUntil { await reports.addresses == [address, address] }
+        await reports.finish(1, error: URLError(.cannotConnectToHost))
+        try await waitUntil { gate.reportStatus == .failed }
+
+        monitor.refresh()
+        try await waitUntil { await lookup.count == 3 }
+        await lookup.complete(2, with: address)
+        try await waitUntil { await reports.addresses == [address, address, address] }
+        await reports.finish(2)
+        try await waitUntil { gate.reportStatus == .sent }
     }
 
     @Test func reportsOnlyTheNewestAddressObservedDuringAnInFlightReport() async throws {

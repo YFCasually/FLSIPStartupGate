@@ -6,19 +6,31 @@ import Foundation
 public final class IPStartupGate: ObservableObject {
     public typealias Reporter = @Sendable (PublicIPAddress) async throws -> Void
 
+    enum ReportStatus: Equatable {
+        case unconfigured, ready, sending, sent, failed
+    }
+
+    enum StartupState: Equatable {
+        case waiting, delaying, open
+    }
+
     /// The process-wide gate used by the automatic startup hook on iOS.
     public static let shared = IPStartupGate()
 
     public let monitor: PublicIPMonitor
 
-    /// The first IPv4 observed in this process. A non-nil value opens the business UI.
+    /// The first IPv4 observed in this process.
     @Published public private(set) var initialAddress: PublicIPAddress?
+    @Published private(set) var reportStatus: ReportStatus
+    @Published private(set) var startupState: StartupState = .waiting
 
     private var report: Reporter?
     private var reportTask: Task<Void, Never>?
+    private var openingTask: Task<Void, Never>?
     private var reportingAddress: PublicIPAddress?
-    private var pendingReport: PublicIPAddress?
+    private var pendingReport: (address: PublicIPAddress, force: Bool)?
     private var acknowledgedAddress: PublicIPAddress?
+    private var reportAfterRefresh = false
 
     /// The optional reporter receives the first address and subsequent changes.
     /// Return on acknowledged success and throw to retry on a later successful lookup.
@@ -29,6 +41,7 @@ public final class IPStartupGate: ObservableObject {
     init(monitor: PublicIPMonitor, report: Reporter? = nil) {
         self.monitor = monitor
         self.report = report
+        reportStatus = report == nil ? .unconfigured : .ready
         monitor.onObservation = { [weak self] address in
             self?.observe(address)
         }
@@ -36,6 +49,7 @@ public final class IPStartupGate: ObservableObject {
 
     deinit {
         reportTask?.cancel()
+        openingTask?.cancel()
     }
 
     public func start() {
@@ -44,12 +58,28 @@ public final class IPStartupGate: ObservableObject {
 
     public func stop() {
         pendingReport = nil
+        reportAfterRefresh = false
         monitor.stop()
     }
 
-    /// Retries a failed startup lookup. Calls while a lookup is in flight are coalesced.
+    /// Retries a failed startup lookup or report. In-flight lookups are coalesced.
     public func retry() {
-        guard initialAddress == nil, case .failed = monitor.status else { return }
+        guard startupState == .waiting else { return }
+        switch monitor.status {
+        case .failed:
+            monitor.refresh()
+        case .current where reportStatus == .failed:
+            monitor.refresh()
+        default:
+            break
+        }
+    }
+
+    /// Fetches a fresh IPv4 before reporting it, even if that address was already acknowledged.
+    /// A failed lookup leaves the report pending until a later successful observation.
+    public func refreshAndReport() {
+        guard monitor.canRefresh else { return }
+        reportAfterRefresh = true
         monitor.refresh()
     }
 
@@ -58,30 +88,58 @@ public final class IPStartupGate: ObservableObject {
     public func registerReporter(_ report: @escaping Reporter) {
         guard self.report == nil else { return }
         self.report = report
+        if startupState == .delaying {
+            openingTask?.cancel()
+            openingTask = nil
+            startupState = .waiting
+        }
+        reportStatus = .ready
         if let address = monitor.address {
             enqueueReport(address, using: report)
         }
     }
 
     private func observe(_ address: PublicIPAddress) {
+        let force = reportAfterRefresh
+        reportAfterRefresh = false
         if initialAddress == nil {
             initialAddress = address
         }
 
-        guard let report else { return }
-        enqueueReport(address, using: report)
+        guard let report else {
+            scheduleOpening()
+            return
+        }
+        enqueueReport(address, force: force, using: report)
     }
 
-    private func enqueueReport(_ address: PublicIPAddress, using report: @escaping Reporter) {
+    private func scheduleOpening() {
+        guard startupState == .waiting else { return }
+        openingTask = Task { [weak self] in
+            do {
+                try await Task.sleep(nanoseconds: 3_000_000_000)
+                try Task.checkCancellation()
+            } catch {
+                return
+            }
+            self?.openingTask = nil
+            self?.startupState = .open
+        }
+        startupState = .delaying
+    }
+
+    private func enqueueReport(_ address: PublicIPAddress, force: Bool = false, using report: @escaping Reporter) {
         if let reportingAddress {
-            pendingReport = address == reportingAddress ? nil : address
-        } else if address != acknowledgedAddress {
+            let pendingForce = force || (pendingReport?.address == address && pendingReport?.force == true)
+            pendingReport = address != reportingAddress || pendingForce ? (address, pendingForce) : nil
+        } else if force || address != acknowledgedAddress {
             send(address, using: report)
         }
     }
 
     private func send(_ address: PublicIPAddress, using report: @escaping Reporter) {
         reportingAddress = address
+        reportStatus = .sending
         reportTask = Task { [weak self] in
             let acknowledged: PublicIPAddress?
             do {
@@ -99,11 +157,16 @@ public final class IPStartupGate: ObservableObject {
         acknowledgedAddress = acknowledged
         reportingAddress = nil
         reportTask = nil
+        if acknowledged != nil {
+            scheduleOpening()
+        }
 
         let next = pendingReport
         pendingReport = nil
-        if let next, next != acknowledged {
-            send(next, using: report)
+        if let next, next.force || next.address != acknowledged {
+            send(next.address, using: report)
+        } else {
+            reportStatus = acknowledged == nil ? .failed : .sent
         }
     }
 }

@@ -1,0 +1,99 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name FLSIPStartupGate
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Combine
+@_exported import FLSIPStartupGate
+import Foundation
+import Network
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_spi(StartupHooks) @_cdecl("FLSIPStartupGateDidFinishLaunching")
+public func flsIPStartupGateDidFinishLaunching()
+@_spi(StartupHooks) @_cdecl("FLSIPStartupGateWindowNeedsCover")
+public func flsIPStartupGateWindowNeedsCover(_ pointer: Swift::UnsafeRawPointer)
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class IPStartupGate : Combine::ObservableObject {
+  public typealias Reporter = @Sendable (FLSIPStartupGate::PublicIPAddress) async throws -> Swift::Void
+  @_Concurrency::MainActor public static let shared: FLSIPStartupGate::IPStartupGate
+  @_Concurrency::MainActor final public let monitor: FLSIPStartupGate::PublicIPMonitor
+  @Combine::Published<FLSIPStartupGate::PublicIPAddress?> @_projectedValueProperty($initialAddress) @_Concurrency::MainActor final public var initialAddress: FLSIPStartupGate::PublicIPAddress? {
+    get
+  }
+  @_Concurrency::MainActor final public var $initialAddress: Combine::Published<FLSIPStartupGate::PublicIPAddress?>.Combine::Publisher {
+    get
+  }
+  @_Concurrency::MainActor convenience public init(pollInterval: Foundation::TimeInterval = 30, report: FLSIPStartupGate::IPStartupGate.FLSIPStartupGate::Reporter? = nil)
+  @objc deinit
+  @_Concurrency::MainActor final public func start()
+  @_Concurrency::MainActor final public func stop()
+  @_Concurrency::MainActor final public func retry()
+  @_Concurrency::MainActor final public func refreshAndReport()
+  @_Concurrency::MainActor final public func registerReporter(_ report: @escaping FLSIPStartupGate::IPStartupGate.FLSIPStartupGate::Reporter)
+  public typealias ObjectWillChangePublisher = Combine::ObservableObjectPublisher
+}
+public enum PublicIPAddress : Swift::Equatable, Swift::Sendable, Swift::CustomStringConvertible {
+  case ipv4(Network::IPv4Address)
+  case ipv6(Network::IPv6Address)
+  public init?(_ string: Swift::String)
+  public var description: Swift::String {
+    get
+  }
+  public static func == (a: FLSIPStartupGate::PublicIPAddress, b: FLSIPStartupGate::PublicIPAddress) -> Swift::Bool
+}
+public struct IPChange : Swift::Equatable, Swift::Sendable {
+  public let previous: FLSIPStartupGate::PublicIPAddress
+  public let current: FLSIPStartupGate::PublicIPAddress
+  public let observedAt: Foundation::Date
+  public static func == (a: FLSIPStartupGate::IPChange, b: FLSIPStartupGate::IPChange) -> Swift::Bool
+}
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class PublicIPMonitor : Combine::ObservableObject {
+  public enum Status : Swift::Equatable, Swift::Sendable {
+    case stopped
+    case waitingForNetwork
+    case offline
+    case checking
+    case current
+    case failed(Swift::String)
+    public static func == (a: FLSIPStartupGate::PublicIPMonitor.FLSIPStartupGate::Status, b: FLSIPStartupGate::PublicIPMonitor.FLSIPStartupGate::Status) -> Swift::Bool
+  }
+  @Combine::Published<FLSIPStartupGate::PublicIPMonitor.FLSIPStartupGate::Status> @_projectedValueProperty($status) @_Concurrency::MainActor final public var status: FLSIPStartupGate::PublicIPMonitor.FLSIPStartupGate::Status {
+    get
+  }
+  @_Concurrency::MainActor final public var $status: Combine::Published<FLSIPStartupGate::PublicIPMonitor.FLSIPStartupGate::Status>.Combine::Publisher {
+    get
+  }
+  @Combine::Published<FLSIPStartupGate::PublicIPAddress?> @_projectedValueProperty($address) @_Concurrency::MainActor final public var address: FLSIPStartupGate::PublicIPAddress? {
+    get
+  }
+  @_Concurrency::MainActor final public var $address: Combine::Published<FLSIPStartupGate::PublicIPAddress?>.Combine::Publisher {
+    get
+  }
+  @Combine::Published<Foundation::Date?> @_projectedValueProperty($lastCheckedAt) @_Concurrency::MainActor final public var lastCheckedAt: Foundation::Date? {
+    get
+  }
+  @_Concurrency::MainActor final public var $lastCheckedAt: Combine::Published<Foundation::Date?>.Combine::Publisher {
+    get
+  }
+  @Combine::Published<FLSIPStartupGate::IPChange?> @_projectedValueProperty($lastChange) @_Concurrency::MainActor final public var lastChange: FLSIPStartupGate::IPChange? {
+    get
+  }
+  @_Concurrency::MainActor final public var $lastChange: Combine::Published<FLSIPStartupGate::IPChange?>.Combine::Publisher {
+    get
+  }
+  @_Concurrency::MainActor final public var canRefresh: Swift::Bool {
+    get
+  }
+  @_Concurrency::MainActor convenience public init(pollInterval: Foundation::TimeInterval = 30)
+  @available(iOS 16, macOS 13, *)
+  @_Concurrency::MainActor convenience public init(pollInterval: Swift::Duration)
+  @objc deinit
+  @_Concurrency::MainActor final public func start()
+  @_Concurrency::MainActor final public func stop()
+  @_Concurrency::MainActor final public func refresh()
+  public typealias ObjectWillChangePublisher = Combine::ObservableObjectPublisher
+}
+extension FLSIPStartupGate::IPStartupGate : Swift::Sendable {}
+extension FLSIPStartupGate::PublicIPMonitor : Swift::Sendable {}

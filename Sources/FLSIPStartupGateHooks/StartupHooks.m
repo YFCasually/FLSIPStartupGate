@@ -21,6 +21,7 @@ static void exchangeWindowMethod(SEL original, SEL replacement) {
 + (void)load {
     exchangeWindowMethod(@selector(makeKeyAndVisible), @selector(fls_ipstartupgate_makeKeyAndVisible));
     exchangeWindowMethod(@selector(setHidden:), @selector(fls_ipstartupgate_setHidden:));
+    exchangeWindowMethod(@selector(setWindowLevel:), @selector(fls_ipstartupgate_setWindowLevel:));
     [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidFinishLaunchingNotification
                                                     object:nil
                                                      queue:nil
@@ -39,6 +40,11 @@ static void exchangeWindowMethod(SEL original, SEL replacement) {
     if (!hidden) {
         FLSIPStartupGateWindowNeedsCover((__bridge const void *)self);
     }
+}
+
+- (void)fls_ipstartupgate_setWindowLevel:(UIWindowLevel)level {
+    [self fls_ipstartupgate_setWindowLevel:level];
+    FLSIPStartupGateWindowNeedsCover((__bridge const void *)self);
 }
 
 @end

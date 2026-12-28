@@ -52,14 +52,23 @@ final class StartupWaitingViewController: UIViewController {
             stack.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24)
         ])
 
-        observation = gate.monitor.$status.sink { [weak self] status in
-            self?.show(status)
-        }
+        observation = gate.monitor.$status
+            .combineLatest(gate.$reportStatus, gate.$startupState)
+            .sink { [weak self] status, report, startup in
+                self?.show(status, report: report, startup: startup)
+            }
     }
 
-    private func show(_ status: PublicIPMonitor.Status) {
+    private func show(_ status: PublicIPMonitor.Status, report: IPStartupGate.ReportStatus,
+                      startup: IPStartupGate.StartupState) {
         retryButton.isHidden = true
         progress.stopAnimating()
+
+        if startup == .delaying {
+            statusLabel.text = report == .unconfigured ? "已获取公网 IPv4，即将进入" : "上报成功，即将进入"
+            progress.startAnimating()
+            return
+        }
 
         switch status {
         case .offline:
@@ -67,6 +76,12 @@ final class StartupWaitingViewController: UIViewController {
         case .failed(let message):
             statusLabel.text = "查询失败\n\(message)"
             retryButton.isHidden = false
+        case .current where report == .failed:
+            statusLabel.text = "上报失败，请重试"
+            retryButton.isHidden = false
+        case .current where report == .sending || report == .ready:
+            statusLabel.text = "正在上报"
+            progress.startAnimating()
         case .stopped, .waitingForNetwork, .checking, .current:
             statusLabel.text = "正在查询"
             progress.startAnimating()
