@@ -1,18 +1,17 @@
+import Combine
 import Foundation
 import Network
-import Observation
 
-/// A change between two successful public IP observations.
+/// A change between two successful public IPv4 observations.
 public struct IPChange: Equatable, Sendable {
     public let previous: PublicIPAddress
     public let current: PublicIPAddress
     public let observedAt: Date
 }
 
-/// Rechecks the public IP when the system reports a path update and at a fixed interval.
+/// Rechecks the public IPv4 address on path updates and at a fixed interval.
 @MainActor
-@Observable
-public final class PublicIPMonitor {
+public final class PublicIPMonitor: ObservableObject {
     public enum Status: Equatable, Sendable {
         case stopped
         case waitingForNetwork
@@ -22,46 +21,58 @@ public final class PublicIPMonitor {
         case failed(String)
     }
 
-    public private(set) var status: Status = .stopped
-    public private(set) var address: PublicIPAddress?
-    public private(set) var lastCheckedAt: Date?
-    public private(set) var lastChange: IPChange?
+    @Published public private(set) var status: Status = .stopped
+    @Published public private(set) var address: PublicIPAddress?
+    @Published public private(set) var lastCheckedAt: Date?
+    @Published public private(set) var lastChange: IPChange?
 
     public var canRefresh: Bool {
         switch status {
-        case .checking, .current, .failed: true
-        case .stopped, .waitingForNetwork, .offline: false
+        case .current, .failed: true
+        case .stopped, .waitingForNetwork, .offline, .checking: false
         }
     }
 
-    private let pollInterval: Duration
-    private let pathDebounce: Duration
+    var onObservation: ((PublicIPAddress) -> Void)?
+
+    private let pollInterval: UInt64
+    private let pathDebounce: UInt64
     private let pathUpdates: () -> AsyncStream<NWPath.Status>
     private let lookup: @Sendable () async throws -> PublicIPAddress
-    @ObservationIgnored private var pathTask: Task<Void, Never>?
-    @ObservationIgnored private var probeTask: Task<Void, Never>?
+    private var pathTask: Task<Void, Never>?
+    private var probeTask: Task<Void, Never>?
 
-    /// Creates a monitor with a positive delay between successive lookups.
-    public convenience init(pollInterval: Duration = .seconds(30)) {
+    /// Creates a monitor with a positive delay in seconds between successive lookups.
+    public convenience init(pollInterval: TimeInterval = 30) {
         self.init(
             pollInterval: pollInterval,
-            pathDebounce: .milliseconds(350),
+            pathDebounce: 0.35,
             pathUpdates: Self.networkPathUpdates,
             lookup: IPifyClient.fetchAddress
         )
     }
 
+    @available(iOS 16, macOS 13, *)
+    public convenience init(pollInterval: Duration) {
+        let (seconds, attoseconds) = pollInterval.components
+        self.init(pollInterval: Double(seconds) + Double(attoseconds) / 1e18)
+    }
+
     init(
-        pollInterval: Duration,
-        pathDebounce: Duration,
+        pollInterval: TimeInterval,
+        pathDebounce: TimeInterval,
         pathUpdates: @escaping () -> AsyncStream<NWPath.Status>,
         lookup: @escaping @Sendable () async throws -> PublicIPAddress
     ) {
-        precondition(pollInterval > .zero, "The polling interval must be positive.")
-        self.pollInterval = pollInterval
-        self.pathDebounce = pathDebounce
+        precondition(pollInterval.isFinite && pollInterval > 0, "The polling interval must be positive and finite.")
+        self.pollInterval = Self.nanoseconds(pollInterval)
+        self.pathDebounce = Self.nanoseconds(pathDebounce)
         self.pathUpdates = pathUpdates
         self.lookup = lookup
+    }
+
+    private static func nanoseconds(_ seconds: TimeInterval) -> UInt64 {
+        UInt64(exactly: (seconds * 1e9).rounded(.up)) ?? .max
     }
 
     deinit {
@@ -92,10 +103,10 @@ public final class PublicIPMonitor {
         status = .stopped
     }
 
-    /// Immediately rechecks the public IP when the network path permits a connection.
+    /// Rechecks the public IPv4 address if a usable path is available and no check is in progress.
     public func refresh() {
         guard canRefresh else { return }
-        scheduleProbe(after: .zero)
+        scheduleProbe(after: 0)
     }
 
     private static func networkPathUpdates() -> AsyncStream<NWPath.Status> {
@@ -109,7 +120,7 @@ public final class PublicIPMonitor {
                 monitor.pathUpdateHandler = nil
                 monitor.cancel()
             }
-            monitor.start(queue: DispatchQueue(label: "IPMonitoring.NetworkPath"))
+            monitor.start(queue: DispatchQueue(label: "FLSIPStartupGate.NetworkPath"))
         }
     }
 
@@ -130,23 +141,24 @@ public final class PublicIPMonitor {
         status = .offline
     }
 
-    private func scheduleProbe(after delay: Duration) {
+    private func scheduleProbe(after delay: UInt64) {
         probeTask?.cancel()
         status = .checking
         probeTask = Task { [weak self, lookup, pollInterval] in
             do {
-                try await Task.sleep(for: delay)
+                try await Task.sleep(nanoseconds: delay)
                 while !Task.isCancelled, self != nil {
                     self?.status = .checking
                     do {
                         let result = try await lookup()
                         try Task.checkCancellation()
+                        guard result.isPublicIPv4 else { throw IPifyClient.LookupError.invalidAddress }
                         self?.record(result, at: .now)
                     } catch {
                         guard !Task.isCancelled else { return }
                         self?.status = .failed(error.localizedDescription)
                     }
-                    try await Task.sleep(for: pollInterval)
+                    try await Task.sleep(nanoseconds: pollInterval)
                 }
             } catch {
                 // Cancelling this task also interrupts its debounce or polling delay.
@@ -161,5 +173,6 @@ public final class PublicIPMonitor {
         address = result
         lastCheckedAt = date
         status = .current
+        onObservation?(result)
     }
 }

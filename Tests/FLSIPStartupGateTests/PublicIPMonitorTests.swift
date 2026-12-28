@@ -1,6 +1,7 @@
+import Foundation
 import Network
 import Testing
-@testable import IPMonitoring
+@testable import FLSIPStartupGate
 
 @MainActor
 struct PublicIPMonitorTests {
@@ -8,14 +9,14 @@ struct PublicIPMonitorTests {
         let paths = AsyncStream.makeStream(of: NWPath.Status.self)
         let lookup = PendingLookups()
         let monitor = PublicIPMonitor(
-            pollInterval: .milliseconds(30), pathDebounce: .zero,
+            pollInterval: 0.03, pathDebounce: 0,
             pathUpdates: { paths.stream }, lookup: { try await lookup.fetch() }
         )
         defer { monitor.stop() }
         defer { paths.continuation.finish() }
 
-        let initial = try #require(PublicIPAddress("192.0.2.1"))
-        let updated = try #require(PublicIPAddress("2001:db8::2"))
+        let initial = try #require(PublicIPAddress("1.1.1.1"))
+        let updated = try #require(PublicIPAddress("8.8.8.8"))
         monitor.start()
         paths.continuation.yield(.satisfied)
 
@@ -28,30 +29,36 @@ struct PublicIPMonitorTests {
         await lookup.complete(1, with: updated)
         try await waitUntil { await lookup.count >= 3 }
         let change = try #require(monitor.lastChange)
+        let lastCheckedAt = monitor.lastCheckedAt
         #expect(change.previous == initial)
         #expect(change.current == updated)
 
-        let sameIPv6 = try #require(PublicIPAddress("2001:0db8:0000:0000:0000:0000:0000:0002"))
-        await lookup.complete(2, with: sameIPv6)
+        await lookup.fail(2)
         try await waitUntil { await lookup.count >= 4 }
+        #expect(monitor.address == updated)
+        #expect(monitor.lastCheckedAt == lastCheckedAt)
+        #expect(monitor.lastChange == change)
+
+        await lookup.complete(3, with: updated)
+        try await waitUntil { await lookup.count >= 5 }
         #expect(monitor.lastChange == change)
 
         monitor.stop()
-        await lookup.complete(3, with: sameIPv6)
+        await lookup.complete(4, with: updated)
     }
 
     @Test func aNewSatisfiedPathSupersedesARequestAndOfflinePreservesAddress() async throws {
         let paths = AsyncStream.makeStream(of: NWPath.Status.self)
         let lookup = PendingLookups()
         let monitor = PublicIPMonitor(
-            pollInterval: .seconds(60), pathDebounce: .zero,
+            pollInterval: 60, pathDebounce: 0,
             pathUpdates: { paths.stream }, lookup: { try await lookup.fetch() }
         )
         defer { monitor.stop() }
         defer { paths.continuation.finish() }
 
-        let stale = try #require(PublicIPAddress("192.0.2.1"))
-        let current = try #require(PublicIPAddress("198.51.100.2"))
+        let stale = try #require(PublicIPAddress("1.1.1.1"))
+        let current = try #require(PublicIPAddress("8.8.8.8"))
         monitor.start()
         paths.continuation.yield(.satisfied)
         try await waitUntil { await lookup.count >= 1 }
@@ -71,7 +78,7 @@ struct PublicIPMonitorTests {
     }
 }
 
-private actor PendingLookups {
+actor PendingLookups {
     private var pending: [CheckedContinuation<PublicIPAddress, any Error>?] = []
 
     var count: Int { pending.count }
@@ -84,10 +91,15 @@ private actor PendingLookups {
         pending[index]?.resume(returning: address)
         pending[index] = nil
     }
+
+    func fail(_ index: Int) {
+        pending[index]?.resume(throwing: URLError(.cannotConnectToHost))
+        pending[index] = nil
+    }
 }
 
 @MainActor
-private func waitUntil(_ condition: () async -> Bool) async throws {
+func waitUntil(_ condition: () async -> Bool) async throws {
     let clock = ContinuousClock()
     let deadline = clock.now + .seconds(2)
     while !(await condition()) {
